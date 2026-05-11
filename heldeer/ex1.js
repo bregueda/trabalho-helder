@@ -20,4 +20,28 @@ while (opcao != 0) {
         console.log("Digite um número válido!");
         continue;
     }
-}
+ switch (opcao) {
+
+        case 1:
+
+            let titulo = prompt("Título: ");
+            let autor = prompt("Autor: ");
+            let genero = prompt("Gênero: ");
+            let anoPub = parseInt(prompt("Ano de publicação: "));
+            let numPaginas = parseInt(prompt("Número de páginas: "));
+
+            let livro = new Livro(
+                titulo,
+                autor,
+                genero,
+                anoPub,
+                numPaginas
+            );
+
+            livros.push(livro);
+
+            console.log("Livro cadastrado!");
+
+            break;
+        }
+    }
