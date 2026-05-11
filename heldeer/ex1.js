@@ -44,4 +44,29 @@ while (opcao != 0) {
 
             break;
         }
-    }
+         
+        case 2:
+
+            if (livros.length == 0) {
+
+                console.log("Nenhum livro cadastrado!");
+
+            } else {
+
+                livros.forEach(function(livro, i) {
+
+                    console.log(`[${i}] ${livro.getInfo()}`);
+
+                });
+
+            }
+
+            break;
+
+            case 3:
+    
+                    console.log("Alterar livro");
+        
+                    break;
+    
+        }
