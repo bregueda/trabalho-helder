@@ -16,13 +16,14 @@ while (opcao != 0) {
 
     opcao = parseInt(prompt("Opção: "));
 
-    if (isNaN(opcao)) {
-        console.log("Digite um número válido!");
-        continue;
-    }
- switch (opcao) {
+if (isNaN(opcao)) {
+    console.log("Digite um número válido!");
+    continue;
+}
 
-        case 1:
+switch (opcao) {
+
+    case 1:
 
             let titulo = prompt("Título: ");
             let autor = prompt("Autor: ");
@@ -43,17 +44,16 @@ while (opcao != 0) {
             console.log("Livro cadastrado!");
 
             break;
-        }
-         
+
         case 2:
 
-            if (livros.length == 0) {
+            if (livros.length === 0) {
 
                 console.log("Nenhum livro cadastrado!");
 
             } else {
 
-                livros.forEach(function(livro, i) {
+                livros.forEach((livro, i) => {
 
                     console.log(`[${i}] ${livro.getInfo()}`);
 
@@ -63,10 +63,103 @@ while (opcao != 0) {
 
             break;
 
-            case 3:
-    
-                    console.log("Alterar livro");
+        case 3:
+
+            if (livros.length === 0) {
+
+                console.log("Nenhum livro cadastrado!");
+                break;
+
+            }
+
+            livros.forEach((livro, i) => {
+
+                console.log(`[${i}] ${livro.getInfo()}`);
+
+            });
+
+            let indice = parseInt(prompt("Digite o índice do livro: "));
+
+            if (
+                isNaN(indice) ||
+                indice < 0 ||
+                indice >= livros.length
+            ) {
+
+                console.log("Índice inválido!");
+                break;
+
+            }
+
+            let novoTitulo = prompt("Novo título: ");
+            let novoAutor = prompt("Novo autor: ");
+            let novoGenero = prompt("Novo gênero: ");
+            let novoAno = prompt("Novo ano: ");
+            let novasPaginas = prompt("Novo número de páginas: ");
+
+            if (novoTitulo.trim() !== "") {
+                livros[indice].titulo = novoTitulo;
+            }
+
+            if (novoAutor.trim() !== "") {
+                livros[indice].autor = novoAutor;
+            }
+
+            if (novoGenero.trim() !== "") {
+                livros[indice].genero = novoGenero;
+            }
+
+            if (novoAno.trim() !== "") {
+                livros[indice].anoPub = parseInt(novoAno);
+            }
+
+            if (novasPaginas.trim() !== "") {
+                livros[indice].numPaginas = parseInt(novasPaginas);
+            }
+
+            console.log("Livro alterado!");
+
+            break;
+
+        case 4:
+
+            if (livros.length === 0) {
+
+                console.log("Nenhum livro cadastrado!");
+
+            } else {
+
+                let aux = new Livro();
+
+                let generos = aux.contarPorGenero(livros);
+
+                console.log("\nQuantidade por gênero:");
+
+                for (let genero in generos) {
+
+                    console.log(genero + ": " + generos[genero]);
+
+                }
+
+                console.log(
+                    "\nMédia de páginas: " +
+                    aux.mediaNumPaginas(livros)
+                );
+
+            }
+
+            break;
+
+        case 0:
+
+            console.log("Saindo...");
+
+            break;
+
+        default:
+
+            console.log("Opção inválida!");
+    }
+}
+
         
-                    break;
-    
-        }
